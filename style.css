@@ -240,11 +240,13 @@ a.card:hover { color: var(--c-ink); border-color: var(--c-teal); }
 .callout__text { font-size: 16px; color: var(--c-muted); }
 
 /* License comparison table */
-.state-table table { width: 100%; border-collapse: collapse; background: var(--c-white); border: 0; }
-.state-table :is(th, td) { padding: 14px 18px; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid var(--c-line); font-size: 16px; }
-.state-table thead th { background: var(--c-deep); color: var(--c-cream); font-weight: 600; border-bottom: 0; }
+/* The figure draws the rounded border; overflow clips the corners and scrolls on narrow screens. */
+.state-table { overflow-x: auto; background: var(--c-white); border: 1px solid var(--c-line); border-radius: 14px; }
+.state-table table { width: 100%; min-width: 640px; border-collapse: collapse; border: 0; }
+.state-table thead { border-bottom: 0; background: var(--c-deep); } /* No core rule, no white seams between cells. */
+.state-table :is(th, td) { padding: 18px 24px; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid var(--c-line); font-size: 16px; line-height: 1.5; }
+.state-table thead th { background: var(--c-deep); color: var(--c-cream); font-family: var(--f-heading); font-size: 19px; font-weight: 700; padding-block: 22px; border-bottom: 0; }
 .state-table tbody tr:last-child td { border-bottom: 0; }
-.state-table .wp-block-table, .state-table { overflow-x: auto; }
 
 /* Core areas */
 .core-areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
@@ -325,6 +327,19 @@ span.state-grid__item { background: transparent; color: var(--c-muted-soft); fon
 .cta-band--compact .cta-band__copy { flex-basis: 280px; gap: 8px; }
 .cta-band--compact .cta-band__title { font-size: 26px; line-height: 1.2; }
 .cta-band--compact .cta-band__text { font-size: 16px; }
+
+/* ==========================================================================
+   404
+   ========================================================================== */
+.not-found { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; padding: clamp(80px, 11vw, 144px) clamp(20px, 4vw, 32px); }
+.not-found__title { display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 700; }
+.not-found__code { font-size: clamp(128px, 22vw, 260px); line-height: 1; letter-spacing: -0.04em; color: var(--c-deep); }
+.not-found__label { font-size: clamp(32px, 4.5vw, 48px); line-height: 1.15; }
+.not-found__text { max-width: 520px; font-size: 18px; line-height: 1.6; color: var(--c-muted); }
+.not-found__button { margin-top: 8px; }
+.not-found-links { border-top: 1px solid var(--c-line); padding-top: 72px; }
+.not-found-links .stack-28 { display: flex; flex-direction: column; gap: 28px; }
+.not-found-links .card__title { font-family: var(--f-heading); }
 
 /* Homepage blocks */
 .gap-report__label { font-weight: 600; }
