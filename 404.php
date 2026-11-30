@@ -9,20 +9,20 @@ $links = [
 	[
 		'url'   => get_post_type_archive_link( 'state' ),
 		'title' => __( 'State rules', 'credits' ),
-		'text'  => __( 'Find your state and see its licensing rules.', 'credits' ),
+		'text'  => credits_text( '404_states_text' ),
 		'cta'   => __( 'Browse all states', 'credits' ),
 	],
 	[
 		'url'   => credits_guides_url(),
 		'title' => __( 'Guides', 'credits' ),
-		'text'  => __( 'Articles on hours, coursework and state rules.', 'credits' ),
+		'text'  => credits_text( '404_guides_text' ),
 		'cta'   => __( 'Read the guides', 'credits' ),
 	],
 	[
 		'url'   => home_url( '/#check' ),
-		'title' => __( 'Free 2-minute check', 'credits' ),
-		'text'  => __( 'See whether a top-up is likely for you.', 'credits' ),
-		'cta'   => __( 'Start the check', 'credits' ),
+		'title' => credits_text( '404_check_title' ),
+		'text'  => credits_text( '404_check_text' ),
+		'cta'   => credits_text( '404_check_cta' ),
 	],
 ];
 ?>

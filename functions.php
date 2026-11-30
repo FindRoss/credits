@@ -8,6 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once get_template_directory() . '/inc/content.php';
 require_once get_template_directory() . '/inc/states.php';
 require_once get_template_directory() . '/inc/editor.php';
 require_once get_template_directory() . '/inc/guides.php';
@@ -69,34 +70,4 @@ function credits_logo() {
 		esc_url( home_url( '/' ) ),
 		$label // Escaped above.
 	);
-}
-
-/**
- * Menu fallbacks, shown until a menu is assigned to the location in Appearance > Menus.
- */
-function credits_primary_menu_fallback() {
-	$items = [
-		__( 'Your situation', 'credits' ) => home_url( '/#situations' ),
-		__( 'State rules', 'credits' )    => get_post_type_archive_link( 'state' ),
-		__( 'Courses', 'credits' )        => home_url( '/#partner' ),
-		__( 'How it works', 'credits' )   => home_url( '/#how' ),
-		__( 'Guides', 'credits' )         => credits_guides_url(),
-	];
-	echo '<ul>';
-	foreach ( $items as $label => $url ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
-	}
-	echo '</ul>';
-}
-
-function credits_footer_menu_fallback() {
-	$items = [
-		__( 'All states', 'credits' ) => get_post_type_archive_link( 'state' ),
-		__( 'Courses', 'credits' )    => home_url( '/#partner' ),
-	];
-	echo '<ul>';
-	foreach ( $items as $label => $url ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
-	}
-	echo '</ul>';
 }

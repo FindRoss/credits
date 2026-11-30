@@ -30,7 +30,8 @@ add_action( 'init', function () {
 		'menu_position' => 21,
 	] );
 
-	register_taxonomy( 'topup_status', 'state', [
+	// Statuses are optional: a site with none gets no taxonomy and no status cards.
+	if ( credits_status_definitions() ) register_taxonomy( 'topup_status', 'state', [
 		'labels'            => [
 			'name'          => __( 'Top-up statuses', 'credits' ),
 			'singular_name' => __( 'Top-up status', 'credits' ),
@@ -51,34 +52,43 @@ add_action( 'after_switch_theme', function () {
 	flush_rewrite_rules();
 } );
 
-/** The three status terms, in display order. Created once in the admin. */
+/**
+ * State statuses in display order: slug => [ 'label' => string, 'modifier' => CSS class ].
+ * A child theme replaces them with the credits_state_statuses filter, or returns an
+ * empty array to switch statuses off.
+ */
 function credits_status_definitions() {
-	return [
+	return apply_filters( 'credits_state_statuses', [
 		'allowed'             => [ 'label' => __( 'Top-ups allowed', 'credits' ), 'modifier' => '' ],
 		'conditions'          => [ 'label' => __( 'Allowed with conditions', 'credits' ), 'modifier' => 'status-card--caution' ],
 		'degree-must-qualify' => [ 'label' => __( 'Degree must already qualify', 'credits' ), 'modifier' => 'status-card--stop' ],
-	];
+	] );
 }
 
+/** Create the status terms in the admin, again whenever the set of statuses changes. */
 add_action( 'admin_init', function () {
-	if ( get_option( 'credits_status_terms_seeded' ) ) {
+	$statuses  = credits_status_definitions();
+	$signature = md5( implode( ',', array_keys( $statuses ) ) );
+	if ( ! $statuses || get_option( 'credits_status_terms_seeded' ) === $signature ) {
 		return;
 	}
-	foreach ( credits_status_definitions() as $slug => $def ) {
+	foreach ( $statuses as $slug => $def ) {
 		if ( ! term_exists( $slug, 'topup_status' ) ) {
 			wp_insert_term( $def['label'], 'topup_status', [ 'slug' => $slug ] );
 		}
 	}
-	update_option( 'credits_status_terms_seeded', 1 );
+	update_option( 'credits_status_terms_seeded', $signature );
 } );
 
 /** Placeholder state names shown on the homepage until real state posts exist. */
 function credits_fallback_states() {
-	return [
+	$planned = [
 		'allowed'             => [ 'Illinois', 'Texas', 'Minnesota', 'Tennessee', 'Indiana', 'Maryland', 'Oklahoma', 'Arizona', 'Oregon', 'Kentucky', 'Connecticut' ],
 		'conditions'          => [ 'California', 'New York', 'Pennsylvania', 'Massachusetts', 'Michigan', 'Colorado' ],
 		'degree-must-qualify' => [ 'Florida', 'North Carolina', 'Ohio', 'Alabama' ],
 	];
+
+	return apply_filters( 'credits_planned_states', $planned );
 }
 
 /**
@@ -105,7 +115,7 @@ function credits_status_groups( $fallback = false ) {
 			$posts
 		);
 
-		$groups[ $slug ] = [ 'title' => $def['label'], 'modifier' => $def['modifier'], 'items' => $items ];
+		$groups[ $slug ] = [ 'title' => $def['label'], 'modifier' => $def['modifier'] ?? '', 'items' => $items ];
 	}
 
 	return $fallback ? credits_merge_planned_states( $groups ) : $groups;
@@ -132,9 +142,11 @@ function credits_merge_planned_states( array $groups ) {
 		}
 	}
 
-	foreach ( credits_fallback_states() as $slug => $names ) {
+	$planned = credits_fallback_states();
+
+	foreach ( array_keys( $groups ) as $slug ) {
 		$items = [];
-		foreach ( $names as $name ) {
+		foreach ( $planned[ $slug ] ?? [] as $name ) {
 			$k = $key( $name );
 			// Skip names tagged into a different group.
 			$here = in_array( $k, array_map( fn( $i ) => $key( $i['name'] ), $groups[ $slug ]['items'] ), true );
@@ -216,8 +228,13 @@ add_shortcode( 'credits_state_select', function () {
 
 /** [credits_state_cards]: states grouped by top-up status, linked where a page exists. */
 add_shortcode( 'credits_state_cards', function () {
+	$groups = credits_status_groups( true );
+	if ( ! $groups ) {
+		return '';
+	}
+
 	$cards = '';
-	foreach ( credits_status_groups( true ) as $group ) {
+	foreach ( $groups as $group ) {
 		$cards .= sprintf(
 			'<div class="status-card %s"><h3 class="status-card__title">%s</h3><p class="status-card__list">%s</p></div>',
 			esc_attr( $group['modifier'] ),

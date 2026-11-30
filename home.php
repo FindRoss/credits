@@ -10,8 +10,8 @@ get_header();
 	<section class="hero">
 		<div class="container container--narrow hero__stack hero__stack--tight">
 			<p class="eyebrow eyebrow--accent"><?php esc_html_e( 'Guides', 'credits' ); ?></p>
-			<h1 class="hero__title"><?php esc_html_e( 'Counseling licensure guides', 'credits' ); ?></h1>
-			<p class="hero__lede"><?php esc_html_e( 'Plain-language guides to hours, coursework and state rules.', 'credits' ); ?></p>
+			<h1 class="hero__title"><?php echo esc_html( credits_text( 'guides_title' ) ); ?></h1>
+			<p class="hero__lede"><?php echo esc_html( credits_text( 'guides_intro' ) ); ?></p>
 		</div>
 	</section>
 	<?php get_template_part( 'template-parts/post-list' ); ?>

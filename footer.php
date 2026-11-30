@@ -8,13 +8,13 @@
 				wp_nav_menu( [
 					'theme_location' => 'footer',
 					'container'      => false,
-					'fallback_cb'    => 'credits_footer_menu_fallback',
+					'fallback_cb'    => false, // No menu assigned: show nothing, not a list of all pages.
 				] );
 				?>
 			</nav>
 		</div>
 		<p class="site-footer__legal">
-			<?php esc_html_e( 'CounselorCredits is an independent advisory service. State licensing boards make all licensing decisions. Partner University pays us for marketing and student support services; we are not paid per enrollment.', 'credits' ); ?>
+			<?php echo esc_html( credits_text( 'footer_disclaimer' ) ); ?>
 		</p>
 	</div>
 </footer>

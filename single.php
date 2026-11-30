@@ -32,10 +32,10 @@ get_header();
 			<div class="container container--narrow">
 				<div class="cta-band cta-band--compact">
 					<div class="cta-band__copy">
-						<h2 class="cta-band__title"><?php esc_html_e( 'Find out what you’re missing', 'credits' ); ?></h2>
-						<p class="cta-band__text"><?php esc_html_e( 'Free, no transcript needed for the first check.', 'credits' ); ?></p>
+						<h2 class="cta-band__title"><?php echo esc_html( credits_text( 'post_cta_title' ) ); ?></h2>
+						<p class="cta-band__text"><?php echo esc_html( credits_text( 'post_cta_text' ) ); ?></p>
 					</div>
-					<a class="btn" href="<?php echo esc_url( home_url( '/#check' ) ); ?>"><?php esc_html_e( 'Start my free check', 'credits' ); ?></a>
+					<a class="btn" href="<?php echo esc_url( home_url( '/#check' ) ); ?>"><?php echo esc_html( credits_text( 'post_cta_button' ) ); ?></a>
 				</div>
 			</div>
 		</section>

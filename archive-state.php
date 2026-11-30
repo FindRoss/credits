@@ -9,8 +9,8 @@ get_header();
 	<section class="hero">
 		<div class="container hero__stack hero__stack--tight">
 			<p class="eyebrow eyebrow--accent"><?php esc_html_e( 'State rules', 'credits' ); ?></p>
-			<h1 class="hero__title"><?php esc_html_e( 'Counseling license rules by state', 'credits' ); ?></h1>
-			<p class="hero__lede"><?php esc_html_e( 'Choose your state to see its rules.', 'credits' ); ?></p>
+			<h1 class="hero__title"><?php echo esc_html( credits_text( 'states_title' ) ); ?></h1>
+			<p class="hero__lede"><?php echo esc_html( credits_text( 'states_intro' ) ); ?></p>
 		</div>
 	</section>
 

@@ -17,10 +17,10 @@
 			wp_nav_menu( [
 				'theme_location' => 'primary',
 				'container'      => false,
-				'fallback_cb'    => 'credits_primary_menu_fallback',
+				'fallback_cb'    => false, // No menu assigned: show nothing, not a list of all pages.
 			] );
 			?>
-			<a class="btn btn--sm" href="<?php echo esc_url( home_url( '/#check' ) ); ?>"><?php esc_html_e( 'Start free check', 'credits' ); ?></a>
+			<a class="btn btn--sm" href="<?php echo esc_url( apply_filters( 'credits_header_button_url', home_url( '/#check' ) ) ); ?>"><?php echo esc_html( credits_text( 'header_button' ) ); ?></a>
 		</nav>
 	</div>
 </header>

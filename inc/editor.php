@@ -12,8 +12,9 @@ add_action( 'init', function () {
 /**
  * Style the block editor like the live page, for state posts and the static homepage.
  *
- * Reuses style.css. The editor has no `.block-page` wrapper, so that prefix is
- * stripped (WordPress scopes these rules to the editor canvas itself).
+ * Reuses style.css, the parent's and then the child's if a child theme is active.
+ * The editor has no `.block-page` wrapper, so that prefix is stripped (WordPress
+ * scopes these rules to the editor canvas itself).
  */
 add_filter( 'block_editor_settings_all', function ( $settings, $context ) {
 	$post = $context->post ?? null;
@@ -26,8 +27,16 @@ add_filter( 'block_editor_settings_all', function ( $settings, $context ) {
 		return $settings;
 	}
 
-	$css = file_get_contents( get_template_directory() . '/style.css' );
-	$css = str_replace( '.block-page ', '', $css );
+	// Parent first so the child's rules win. Both paths are the same without a child.
+	$files = array_unique( [
+		get_template_directory() . '/style.css',
+		get_stylesheet_directory() . '/style.css',
+	] );
+
+	$css = '';
+	foreach ( $files as $file ) {
+		$css .= str_replace( '.block-page ', '', (string) file_get_contents( $file ) ) . "\n";
+	}
 
 	// Editor only: sections run full width (theme.json would cap top-level blocks at 720px).
 	$css .= '.is-root-container > .wp-block { max-width: none; margin-block: 0; }';

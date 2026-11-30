@@ -26,7 +26,6 @@ Keep brand values out of templates and CSS: colors and fonts come from `theme.js
 | Fonts | `theme.json` | Same: child can swap families |
 | Homepage content | `patterns/home.php` (and the Home page itself) | Copy is counseling-licensure specific; Dual Credits gets its own |
 | Footer legal text | `footer.php` | Names CounselorCredits and Partner University; make it a child override or a filter |
-| Menu fallback links | `functions.php` | Anchors point at homepage sections; child-specific |
 | Placeholder text | Home page content, `patterns/home.php` | `[VERIFY…]`, `[PRICE PER CREDIT]`, `[REFUND POLICY]`: fill in, don't carry over |
 
 ## Homepage
@@ -61,7 +60,16 @@ Keep brand values out of templates and CSS: colors and fonts come from `theme.js
 - **`patterns/state-*.php` into the child theme**, since their copy is CounselorCredits-specific. The parent could keep a generic structure only.
 - Regenerating patterns: they were generated from one structure; if you change the layout, update both patterns together.
 
+## Child theme prep (branch work)
+
+- Template wording lives in `inc/content.php`; a child overrides it with the `credits_text` filter.
+- Lists a child can filter: `credits_header_button_url`, `credits_planned_states` (status slug => state names), `credits_state_statuses` (return `[]` to switch statuses off).
+- The editor loads the child's `style.css` after the parent's.
+- Still to do: create the child and move `patterns/` into it; make parent defaults neutral.
+
 ## Open decisions
+
+- No built-in menu links: each site creates menus and assigns them to the Primary and Footer locations, or the header and footer links stay empty.
 
 - Logo: text logo by default (`credits_logo()` splits a name ending in "Credits" and accents that word); an uploaded logo overrides it.
 - Switching to a child later resets per-theme settings (custom logo, menu assignments). Re-set them after activating the child.
