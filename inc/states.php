@@ -268,3 +268,30 @@ function credits_state_directory() {
 
 	return array_values( $directory );
 }
+
+/**
+ * [credits_state_chips names="Illinois, Texas"]: a row of state links. A name is
+ * linked once a page with that title is published. Without names, lists published states.
+ */
+add_shortcode( 'credits_state_chips', function ( $atts ) {
+	$atts  = shortcode_atts( [ 'names' => '' ], $atts );
+	$names = array_filter( array_map( 'trim', explode( ',', $atts['names'] ) ) );
+
+	$urls = [];
+	foreach ( credits_state_options() as $page ) {
+		$urls[ strtolower( trim( $page['name'] ) ) ] = $page['url'];
+		if ( ! $atts['names'] ) {
+			$names[] = $page['name'];
+		}
+	}
+
+	$chips = '';
+	foreach ( $names as $name ) {
+		$url    = $urls[ strtolower( $name ) ] ?? '';
+		$chips .= $url
+			? sprintf( '<li><a class="state-chip" href="%s">%s</a></li>', esc_url( $url ), esc_html( $name ) )
+			: sprintf( '<li><span class="state-chip">%s</span></li>', esc_html( $name ) );
+	}
+
+	return $chips ? '<ul class="state-chips">' . $chips . '</ul>' : '';
+} );

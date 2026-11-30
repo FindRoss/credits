@@ -18,6 +18,7 @@
 				<?php echo esc_html( credits_text( 'footer_disclaimer' ) ); ?>
 			</p>
 		<?php endif; ?>
+		<?php do_action( 'credits_footer_after_legal' ); // For a child theme, e.g. a sources line. ?>
 	</div>
 </footer>
 <?php wp_footer(); ?>

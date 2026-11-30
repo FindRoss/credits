@@ -17,11 +17,12 @@ own shows neutral wording, no state statuses and no page patterns.
 | `credits_header_button_url` | Where the header button goes |
 | `credits_state_statuses` | Status categories (none by default) |
 | `credits_planned_states` | Status slug => state names for the homepage |
+| `credits_footer_after_legal` (action) | Anything below the footer disclaimer |
 
 ## Homepage
 
 - A Page set as the static homepage, filled from the child's Homepage pattern. `front-page.php` only wraps it.
-- State dropdown and cards are shortcodes: `[credits_state_select]`, `[credits_state_cards]` (`inc/states.php`).
+- State dropdown and cards are shortcodes: `[credits_state_select]`, `[credits_state_cards]`, `[credits_state_chips names="..."]` (`inc/states.php`).
 
 ## State pages
 
