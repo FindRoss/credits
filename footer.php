@@ -13,9 +13,11 @@
 				?>
 			</nav>
 		</div>
-		<p class="site-footer__legal">
-			<?php echo esc_html( credits_text( 'footer_disclaimer' ) ); ?>
-		</p>
+		<?php if ( credits_text( 'footer_disclaimer' ) ) : ?>
+			<p class="site-footer__legal">
+				<?php echo esc_html( credits_text( 'footer_disclaimer' ) ); ?>
+			</p>
+		<?php endif; ?>
 	</div>
 </footer>
 <?php wp_footer(); ?>

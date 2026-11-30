@@ -54,15 +54,11 @@ add_action( 'after_switch_theme', function () {
 
 /**
  * State statuses in display order: slug => [ 'label' => string, 'modifier' => CSS class ].
- * A child theme replaces them with the credits_state_statuses filter, or returns an
- * empty array to switch statuses off.
+ * None by default; a child theme adds them with the credits_state_statuses filter.
+ * Modifiers available in style.css: status-card--caution, status-card--stop.
  */
 function credits_status_definitions() {
-	return apply_filters( 'credits_state_statuses', [
-		'allowed'             => [ 'label' => __( 'Top-ups allowed', 'credits' ), 'modifier' => '' ],
-		'conditions'          => [ 'label' => __( 'Allowed with conditions', 'credits' ), 'modifier' => 'status-card--caution' ],
-		'degree-must-qualify' => [ 'label' => __( 'Degree must already qualify', 'credits' ), 'modifier' => 'status-card--stop' ],
-	] );
+	return apply_filters( 'credits_state_statuses', [] );
 }
 
 /** Create the status terms in the admin, again whenever the set of statuses changes. */
@@ -80,15 +76,12 @@ add_action( 'admin_init', function () {
 	update_option( 'credits_status_terms_seeded', $signature );
 } );
 
-/** Placeholder state names shown on the homepage until real state posts exist. */
+/**
+ * Names listed on the homepage before their pages exist: status slug => state names.
+ * None by default; a child theme adds them with the credits_planned_states filter.
+ */
 function credits_fallback_states() {
-	$planned = [
-		'allowed'             => [ 'Illinois', 'Texas', 'Minnesota', 'Tennessee', 'Indiana', 'Maryland', 'Oklahoma', 'Arizona', 'Oregon', 'Kentucky', 'Connecticut' ],
-		'conditions'          => [ 'California', 'New York', 'Pennsylvania', 'Massachusetts', 'Michigan', 'Colorado' ],
-		'degree-must-qualify' => [ 'Florida', 'North Carolina', 'Ohio', 'Alabama' ],
-	];
-
-	return apply_filters( 'credits_planned_states', $planned );
+	return apply_filters( 'credits_planned_states', [] );
 }
 
 /**

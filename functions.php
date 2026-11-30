@@ -48,7 +48,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 /**
  * Site logo: the uploaded custom logo if set, otherwise the site name as text.
- * A name of "CounselorCredits" renders the second word in the accent color.
+ * A name ending in "Credits" renders the second word in the accent color.
  */
 function credits_logo() {
 	if ( has_custom_logo() ) {
@@ -57,7 +57,7 @@ function credits_logo() {
 	}
 
 	// Tolerate stray whitespace, any capitalization, and a space between the words:
-	// "Counselor Credits " -> Counselor<span>Credits</span>.
+	// "Example Credits " -> Example<span>Credits</span>.
 	$name = trim( get_bloginfo( 'name' ) );
 	if ( preg_match( '/^(.+?)\s*(Credits)$/i', $name, $m ) ) {
 		$label = esc_html( $m[1] ) . '<span>' . esc_html( $m[2] ) . '</span>';

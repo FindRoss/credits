@@ -23,32 +23,31 @@ function credits_text( $key ) {
 	static $text = null;
 
 	if ( null === $text ) {
-		// These defaults are the Counselor Credits wording. Make them neutral when
-		// the Counselor child theme takes them over.
+		// Neutral defaults only. Each site's wording lives in its child theme.
 		$text = apply_filters( 'credits_text', [
 			// Header and footer.
-			'header_button'     => __( 'Start free check', 'credits' ),
-			'footer_disclaimer' => __( 'CounselorCredits is an independent advisory service. State licensing boards make all licensing decisions. Partner University pays us for marketing and student support services; we are not paid per enrollment.', 'credits' ),
+			'header_button'     => __( 'Get started', 'credits' ),
+			'footer_disclaimer' => '',
 
 			// Guides listing (home.php).
-			'guides_title'      => __( 'Counseling licensure guides', 'credits' ),
-			'guides_intro'      => __( 'Plain-language guides to hours, coursework and state rules.', 'credits' ),
+			'guides_title'      => __( 'Guides', 'credits' ),
+			'guides_intro'      => __( 'Articles and how-tos.', 'credits' ),
 
 			// Banner under each guide (single.php).
-			'post_cta_title'    => __( 'Find out what you’re missing', 'credits' ),
-			'post_cta_text'     => __( 'Free, no transcript needed for the first check.', 'credits' ),
-			'post_cta_button'   => __( 'Start my free check', 'credits' ),
+			'post_cta_title'    => __( 'Ready to get started?', 'credits' ),
+			'post_cta_text'     => __( 'See where you stand.', 'credits' ),
+			'post_cta_button'   => __( 'Get started', 'credits' ),
 
 			// /states/ index.
-			'states_title'      => __( 'Counseling license rules by state', 'credits' ),
-			'states_intro'      => __( 'Choose your state to see its rules.', 'credits' ),
+			'states_title'      => __( 'State by state', 'credits' ),
+			'states_intro'      => __( 'Choose your state.', 'credits' ),
 
 			// 404 cards.
-			'404_states_text'   => __( 'Find your state and see its licensing rules.', 'credits' ),
-			'404_guides_text'   => __( 'Articles on hours, coursework and state rules.', 'credits' ),
-			'404_check_title'   => __( 'Free 2-minute check', 'credits' ),
-			'404_check_text'    => __( 'See whether a top-up is likely for you.', 'credits' ),
-			'404_check_cta'     => __( 'Start the check', 'credits' ),
+			'404_states_text'   => __( 'Find your state.', 'credits' ),
+			'404_guides_text'   => __( 'Read our articles.', 'credits' ),
+			'404_check_title'   => __( 'Get started', 'credits' ),
+			'404_check_text'    => __( 'See where you stand.', 'credits' ),
+			'404_check_cta'     => __( 'Start', 'credits' ),
 		] );
 	}
 
